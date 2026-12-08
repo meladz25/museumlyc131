@@ -44,6 +44,14 @@ body {
     margin-top: 180px !important;
 }
 
+.marg-120{
+    margin-top: 120px;
+}
+
+.mar-60_list{
+    margin-top: 100px !important;
+}
+
 .center {
     display: flex;
     justify-content: center;
@@ -69,7 +77,7 @@ header {
     justify-content: end;
     gap: 40px;
     border-radius: 30px;
-    padding: 20px 0;
+    padding: 10px 0;
 }
 
 header nav {
@@ -277,13 +285,23 @@ header nav a {
     }
 }
 
+@keyframes moveLeftAdapt {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(calc(100vw - 2770px * var(--k)), 0, 0);
+    }
+}
+
 /* expositions - end */
 
 /* footer - start */
 footer {
     background-color: #3b020a;
     padding: 60px 0;
-
+    width: 100vw;
 }
 
 .footer-block {
@@ -330,7 +348,7 @@ footer {
 
 /* footer - end */
 
-#top img{
+#top img {
     background-color: #FFF7F0;
     position: fixed;
     padding: 10px;
@@ -340,4 +358,281 @@ footer {
     width: 40px;
     height: 40px;
     color: #4a070d;
+}
+
+#top {
+    box-shadow: 0 0 10px #000000;
+}
+
+
+/* АДАПТИВ 
+  
+/* адаптивная анимация ленты экспозиций:
+   последняя карточка всегда останавливается у правого края экрана */
+
+
+/* ---------- до 1340px: ноутбуки / планшеты ---------- */
+@media (max-width: 1340px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    header nav{
+        margin: 10px 0;
+    }
+
+    /* banner */
+    .banner>img:first-child {
+        width: 100%;
+        display: block;
+    }
+
+    .name {
+        left: 20px;
+        font-size: calc((100vw - 40px) * 0.0554);
+        /* 72px при 1340px */
+        padding: 0.14em 0.28em;
+        padding-right: 0.7em;
+        border-radius: 0.28em;
+    }
+
+    .img_on_banner {
+        width: calc((100vw - 40px) * 0.337);
+        /* 438px при 1340px */
+        right: 0;
+        bottom: calc((100vw - 40px) * -0.046);
+    }
+
+    /* about */
+    .about-block {
+        gap: 20px;
+    }
+
+    .text-img {
+        flex: 498 1 0;
+        min-width: 0;
+    }
+
+    .text-img p {
+        width: 100%;
+        font-size: calc((100vw - 60px) * 0.01875);
+        padding-top: 0;
+        padding-bottom: 20px;
+    }
+
+    .text-img img {
+        width: 100%;
+    }
+
+    .img-about {
+        flex: 782 1 0;
+        min-width: 0;
+    }
+
+    .banner-about {
+        width: 100%;
+        display: block;
+    }
+
+    .img_on_about {
+        width: 55%;
+    }
+}
+
+/* ---------- до 1100px ---------- */
+@media (max-width: 1100px) {
+    .tittle h2 {
+        font-size: clamp(32px, 6vw, 72px);
+        padding-bottom: clamp(24px, 4vw, 60px);
+    }
+
+    header nav{
+        margin: 10px 0;
+    }
+
+    .footer-block h2 {
+        font-size: clamp(32px, 6vw, 72px);
+    }
+
+    #toppad h2 {
+        padding: 60px 20px;
+    }
+
+    /* выпускники */
+    .out_teach-catalog {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px 30px;
+    }
+
+    /* экспозиции: уменьшаем сетку коэффициентом --k */
+    .photo {
+        --k: 0.6;
+        grid-template-columns:
+            calc(360px * var(--k)) calc(450px * var(--k)) repeat(2, calc(290px * var(--k))) calc(450px * var(--k)) calc(360px * var(--k)) calc(450px * var(--k));
+        grid-template-rows: calc(350px * var(--k)) calc(250px * var(--k));
+        gap: calc(20px * var(--k));
+        animation-name: moveLeftAdapt;
+    }
+
+    .photo .img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .expositions {
+        padding-bottom: 120px;
+    }
+}
+
+/* ---------- до 900px: планшеты вертикально ---------- */
+@media (max-width: 900px) {
+    .pad-180 {
+        margin-top: 110px !important;
+    }
+
+    header nav{
+        margin: 10px 0;
+    }
+
+    /* about: колонкой */
+    .about-block {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .text-img {
+        flex: none;
+        gap: 20px;
+    }
+
+    .text-img p {
+        font-size: 20px;
+        padding-bottom: 0;
+    }
+
+    .img-about {
+        flex: none;
+    }
+
+    /* footer */
+    footer {
+        padding: 40px 0;
+    }
+
+    .footer-block {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-block .nav-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 30px;
+    }
+
+    .messeng {
+        justify-content: center;
+        padding-top: 40px;
+    }
+}
+
+/* ---------- до 768px: телефоны ---------- */
+@media (max-width: 768px) {
+    header {
+        justify-content: center;
+        padding: 14px 0;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 24px;
+        padding: 10px 20px;
+        margin: 10px 0;
+    }
+
+    .text-img p {
+        font-size: 18px;
+    }
+
+    .photo {
+        --k: 0.45;
+    }
+
+    #top img {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* ---------- до 480px: маленькие телефоны ---------- */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .pad-180 {
+        margin-top: 80px !important;
+    }
+
+    header nav {
+        gap: 8px 16px;
+    }
+
+    header nav a {
+        font-size: 13px;
+    }
+
+    .name {
+        left: 16px;
+    }
+
+    .out_teach-catalog {
+        gap: 30px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+        text-align: center;
+    }
+
+    .card p {
+        font-size: 17px;
+    }
+
+    .photo {
+        --k: 0.35;
+    }
+
+    .expositions {
+        padding-bottom: 80px;
+    }
+
+    .footer-block .nav-footer {
+        gap: 10px 20px;
+    }
+
+    .footer-block .nav-footer a {
+        font-size: 14px;
+    }
+
+    #top img {
+        width: 36px;
+        height: 36px;
+        bottom: 16px;
+        right: 16px;
+    }
 }
